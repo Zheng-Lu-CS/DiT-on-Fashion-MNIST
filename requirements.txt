@@ -1,0 +1,11 @@
+torch>=2.3
+torchvision>=0.18
+numpy>=1.26
+matplotlib>=3.8
+seaborn>=0.13
+tqdm>=4.66
+PyYAML>=6.0
+einops>=0.7
+Pillow>=10.0
+scikit-learn>=1.4
+tensorboard>=2.16

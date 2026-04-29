@@ -1,0 +1,61 @@
+project:
+  name: fashion_mnist_latent_dit
+  output_dir: outputs
+  seed: 42
+
+data:
+  root: data
+  batch_size: 512
+  num_workers: 8
+  val_fraction: 0.1
+  augment: true
+  pin_memory: true
+
+vae:
+  latent_channels: 4
+  base_channels: 64
+  epochs: 120
+  lr: 0.0003
+  weight_decay: 0.000001
+  beta_kl: 0.0001
+  warmup_epochs: 5
+  min_lr: 0.00001
+  patience: 30
+  grad_clip: 1.0
+
+dit:
+  depth: 8
+  hidden_size: 384
+  num_heads: 6
+  mlp_ratio: 4.0
+  class_dropout_prob: 0.1
+  epochs: 300
+  lr: 0.0002
+  weight_decay: 0.01
+  warmup_epochs: 10
+  min_lr: 0.000005
+  patience: 30
+  grad_clip: 1.0
+  ema_decay: 0.9999
+
+diffusion:
+  timesteps: 1000
+  sampling_steps: 100
+  sampler: ddim
+  eta: 0.0
+  cfg_scale: 2.0
+
+runtime:
+  device: cuda
+  amp: true
+  amp_dtype: bf16
+  compile: false
+  log_every: 50
+  save_every_epochs: 5
+
+visualization:
+  num_samples: 64
+  denoise_rows: 8
+  denoise_cols: 8
+  denoise_steps_to_show: 8
+  interpolation_steps: 12
